@@ -247,6 +247,21 @@ details p { margin-top: 12px; font-size: 17px; }
 /* Auftauchen */
 .zeigen { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
 .zeigen.da { opacity: 1; transform: none; }
+
+/* Mini-Vorstellung im Held */
+.ich-mini { display: flex; align-items: center; gap: 14px; margin-top: 26px; max-width: 520px; }
+.ich-mini img { width: 64px; height: 64px; object-fit: cover; object-position: 50% 22%; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 8px 18px -8px rgba(62,47,74,.35); flex: none; }
+.ich-mini p { font-size: 15.5px; line-height: 1.45; }
+.ich-mini .hand { display: block; font-size: 24px; line-height: 1; margin-bottom: 2px; }
+
+/* Feedback-Fenster */
+.stimmen { background: var(--regenbogen-hell); }
+.stimmen h2 { font-size: clamp(32px, 4vw, 50px); }
+.stimmen-feld { columns: 2 300px; column-gap: 22px; margin-top: 54px; }
+.stimme { break-inside: avoid; margin: 0 0 22px; background: #fff; border-radius: 22px 22px 22px 6px; padding: 24px 26px 22px; box-shadow: 0 14px 30px -22px rgba(62,47,74,.4); border-top: 6px solid var(--ton); }
+.stimme blockquote { font: italic 600 clamp(21px, 2vw, 25px)/1.32 var(--serif); color: var(--dunkel); }
+.stimme::before { content: "Feedback aus dem Test"; display: block; font: 500 11.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--text-2); margin-bottom: 12px; }
+.stimmen .hinweis-klein { margin-top: 26px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .zeigen { opacity: 1; transform: none; }
@@ -298,14 +313,14 @@ details p { margin-top: 12px; font-size: 17px; }
 <body>
 
 <div class="laufband" aria-hidden="true"><div>
-  <span>Weg A &amp; Weg B</span><span>10 Claude-Prompts</span><span>Eigene Verkaufsseite</span><span>Pinterest-Modul</span><span>3 Bonus-Module</span><span>Weiterverkaufsrechte</span><span>47 € einmalig</span>
-  <span>Weg A &amp; Weg B</span><span>10 Claude-Prompts</span><span>Eigene Verkaufsseite</span><span>Pinterest-Modul</span><span>3 Bonus-Module</span><span>Weiterverkaufsrechte</span><span>47 € einmalig</span>
+  <span>Fertig nutzen oder selbst bauen</span><span>Schritt für Schritt erklärt</span><span>Ohne Vorerfahrung</span><span>Eigene Verkaufsseite</span><span>Instagram &amp; Pinterest</span><span>47 € einmalig</span>
+  <span>Fertig nutzen oder selbst bauen</span><span>Schritt für Schritt erklärt</span><span>Ohne Vorerfahrung</span><span>Eigene Verkaufsseite</span><span>Instagram &amp; Pinterest</span><span>47 € einmalig</span>
 </div></div>
 
 <header class="kopf">
   <div class="wrap">
     <a class="marke" href="#">lera<span>.</span>diedigitalmama</a>
-    <a class="knopf klein" href="https://copecart.com/products/60befb55/checkout">Zugang holen</a>
+    <a class="knopf klein" href="https://copecart.com/products/60befb55/checkout" data-goatcounter-click="kaufen-kopf">Zugang holen</a>
   </div>
 </header>
 
@@ -316,9 +331,10 @@ details p { margin-top: 12px; font-size: 17px; }
   <div class="wrap">
     <div>
       <span class="kicker">Mama Money Methode · der Schritt-für-Schritt-Guide</span>
-      <h1>Dein erstes digitales Produkt, <s>von null</s> <em>fertig übernommen oder mit Claude gebaut.</em></h1>
-      <p class="unter">Du nimmst meinen fertigen Guide mit Weiterverkaufsrechten <b>oder</b> baust mit 10 fertigen Prompts dein ganz eigenes Produkt. Danach zeige ich dir Schritt für Schritt, wie du es verkaufst: über deine eigene Verkaufsseite, Instagram und Pinterest. Nebenbei, mit den Kindern mittendrin.</p>
-      <a class="knopf" href="https://copecart.com/products/60befb55/checkout">Jetzt für 47&nbsp;€ starten &rarr;</a>
+      <h1>Dein eigenes kleines Business, <em>damit du frei entscheiden kannst.</em></h1>
+      <p class="unter">Du nimmst meinen fertigen Guide und verkaufst ihn als deinen eigenen <b>oder</b> du baust mit 10 fertigen Anleitungen für Claude (eine kostenlose KI) dein ganz eigenes Produkt. Danach zeige ich dir Schritt für Schritt, wie du es verkaufst: über deine eigene Verkaufsseite, Instagram und Pinterest. Nebenbei, mit den Kindern mittendrin.</p>
+      <a class="knopf" href="https://copecart.com/products/60befb55/checkout" data-goatcounter-click="kaufen-oben">Jetzt für 47&nbsp;€ starten &rarr;</a>
+      <div class="ich-mini"><img src="assets/lera.jpg" alt="Lera" width="720" height="1280"><p><span class="hand">Hey, ich bin Lera</span>Mama² und ich baue mir mein Business selbst nebenbei auf, mit den Kindern mittendrin.</p></div>
       <div class="vertrauen"><span>Sofort als Download</span><span>Einmal zahlen, kein Abo</span><span>Ohne Vorerfahrung</span></div>
     </div>
     <div class="held-bild" aria-label="Echte Seiten aus dem Guide">
@@ -329,17 +345,6 @@ details p { margin-top: 12px; font-size: 17px; }
       <span class="sticker a">fertig nutzen oder selbst bauen ♡</span>
       <span class="sticker b">mit Weiterverkaufsrechten ✨</span>
     </div>
-  </div>
-</section>
-
-<!-- Zahlen -->
-<section class="zahlen" aria-label="Auf einen Blick">
-  <div class="wrap">
-    <div><b data-zahl="2">0</b><span>Wege zu deinem eigenen Produkt</span></div>
-    <div><b data-zahl="10">0</b><span>professionelle Prompts für Claude, kostenlos nutzbar</span></div>
-    <div><b data-zahl="3">0</b><span>Bonus-Module on top</span></div>
-    <div><b data-zahl="100" data-nach="&nbsp;%">0</b><span>deines Gewinns bleiben bei dir</span></div>
-    <div><b data-zahl="1.7" data-nach="&nbsp;Mio." data-komma="1">0</b><span>Aufrufe auf meinem Instagram in 30&nbsp;Tagen, ohne Werbung</span></div>
   </div>
 </section>
 
@@ -358,6 +363,38 @@ details p { margin-top: 12px; font-size: 17px; }
       <div class="karte zeigen"><span class="hand">Wenn ein Kind krank ist</span><p>Du bleibst zu Hause, ohne schlechtes Gewissen und ohne jemanden um Erlaubnis zu bitten.</p></div>
     </div>
     <p class="zitat-gross zeigen">Ich baue mir kein Business auf, um reich zu werden. Ich baue es, damit ich <em>frei entscheiden</em> kann.</p>
+  </div>
+</section>
+
+<!-- Zahlen -->
+<section class="zahlen" aria-label="Auf einen Blick">
+  <div class="wrap">
+    <div><b data-zahl="2">0</b><span>Wege zu deinem eigenen Produkt</span></div>
+    <div><b data-zahl="10">0</b><span>professionelle Prompts für Claude, kostenlos nutzbar</span></div>
+    <div><b data-zahl="3">0</b><span>Bonus-Module on top</span></div>
+    <div><b data-zahl="100" data-nach="&nbsp;%">0</b><span>deines Gewinns bleiben bei dir</span></div>
+    <div><b data-zahl="1.7" data-nach="&nbsp;Mio." data-komma="1">0</b><span>Aufrufe auf meinem Instagram in 30&nbsp;Tagen, ohne Werbung</span></div>
+  </div>
+</section>
+
+<!-- Feedback -->
+<section class="stimmen">
+  <div class="schmal mitte zeigen">
+    <span class="kicker">Vorab getestet</span>
+    <h2>Ein kleiner Kreis durfte meinen Guide vorab kostenlos testen. <em>Das ist ihr Feedback:</em></h2>
+  </div>
+  <div class="wrap">
+    <div class="stimmen-feld">
+      <figure class="stimme zeigen" style="--ton:var(--rosa)"><blockquote>„Ich hab einiges schon gekauft aber DAS ist für mich nextlevel!“</blockquote></figure>
+      <figure class="stimme zeigen" style="--ton:var(--lavendel)"><blockquote>„Auf jeder Seite stehen Aufgaben die man erledigen kann so das man AKTIV daran arbeitet“</blockquote></figure>
+      <figure class="stimme zeigen" style="--ton:var(--mint)"><blockquote>„Genau das ist das was mir gefehlt hat bei anderen Produkten, das man wkl Schritt für Schritt an die Hand genommen wird.“</blockquote></figure>
+      <figure class="stimme zeigen" style="--ton:var(--pfirsich)"><blockquote>„Ich konnte so vieles mit nehmen und lernen.“</blockquote></figure>
+      <figure class="stimme zeigen" style="--ton:var(--butter)"><blockquote>„Ich finde es so toll das dieses E-Book einem nicht nur dabei hilft sein eigenes Produkt zu erstellen sondern das man auch Hilfe bekommt wie man eine Produkt Idee findet, sie umsetzt und dann erstellt !!“</blockquote></figure>
+      <figure class="stimme zeigen" style="--ton:var(--rosa)"><blockquote>„Was ich einfach so besonders finde ist das du ohne Spaß alles bis ins kleinste Detail erklärst sei es Instagram &amp; Content, Shop Einstellung, Verkaufsseite, Programme die kostenlos sind mit denen man arbeiten kann bis hin zu Pinterestmarketing.“</blockquote></figure>
+      <figure class="stimme zeigen" style="--ton:var(--lavendel)"><blockquote>„Ohne komplizierte hin und her 😄“</blockquote></figure>
+      <figure class="stimme zeigen" style="--ton:var(--mint)"><blockquote>„Das ist auch für Anfänger Mega geil 🥳🎉“</blockquote></figure>
+    </div>
+    <p class="hinweis-klein mitte">Die Testerinnen haben den Guide kostenlos bekommen. Ihre Worte stehen hier genau so, wie sie sie mir geschrieben haben.</p>
   </div>
 </section>
 
@@ -455,16 +492,16 @@ details p { margin-top: 12px; font-size: 17px; }
     </div>
     <div class="stapel">
       <div class="posten zeigen"><div class="ic" style="background:var(--rosa)">1</div><div><b>Dein Schritt-für-Schritt-Guide</b><span>Von den Grundlagen bis zum Launch, mit einer klaren Reihenfolge, damit du nie raten musst.</span></div><span class="tag">Inklusive</span></div>
-      <div class="posten zeigen"><div class="ic" style="background:var(--lavendel)">2</div><div><b>Weiterverkaufsrechte</b><span>Anpassen, mit deinem Namen versehen und mit 100&nbsp;% des Gewinns verkaufen.</span></div><span class="tag">Inklusive</span></div>
+      <div class="posten zeigen"><div class="ic" style="background:var(--lavendel)">2</div><div><b>Weiterverkaufsrechte</b><span>Du darfst den Guide als deinen eigenen verkaufen: anpassen, mit deinem Namen versehen und mit 100&nbsp;% des Gewinns verkaufen.</span></div><span class="tag">Inklusive</span></div>
       <div class="posten zeigen"><div class="ic" style="background:var(--mint)">3</div><div><b>Deine eigene Verkaufsseite</b><span>Ohne Programmierkenntnisse und ohne monatliche Kosten online, Schritt für Schritt.</span></div><span class="tag">Inklusive</span></div>
       <div class="posten zeigen"><div class="ic" style="background:var(--pfirsich)">4</div><div><b>Instagram, das verkauft</b><span>Hook-Vorlagen, die Reel-Formel, ein Faceless-Content-System, Captions und Storys.</span></div><span class="tag">Inklusive</span></div>
       <div class="posten zeigen"><div class="ic" style="background:var(--butter)">5</div><div><b>Freebie, E-Mails und Nachrichten</b><span>Fertige Vorlagen, mit denen du Interessentinnen freundlich zum Kauf begleitest.</span></div><span class="tag">Inklusive</span></div>
-      <div class="posten top zeigen"><div class="ic" style="background:var(--rosa)">✦</div><div><b>10 professionelle Claude-Prompts</b><span>Sie schreiben mit dir dein Produkt, deine Verkaufsseite, deinen Content und dein Freebie.</span></div><span class="tag">On top</span></div>
+      <div class="posten top zeigen"><div class="ic" style="background:var(--rosa)">✦</div><div><b>10 professionelle Claude-Prompts</b><span>Fertige Anleitungen zum Einfügen. Sie schreiben mit dir dein Produkt, deine Verkaufsseite, deinen Content und dein Freebie.</span></div><span class="tag">On top</span></div>
       <div class="posten top zeigen"><div class="ic" style="background:var(--lavendel)">✦</div><div><b>Das komplette Pinterest-Modul</b><span>Deine zweite Quelle für Käuferinnen, denn ein Pin wird oft noch nach Monaten gefunden.</span></div><span class="tag">On top</span></div>
       <div class="posten top zeigen"><div class="ic" style="background:var(--mint)">+3</div><div><b>3 Bonus-Module</b><span>Instagram-Anzeigen schalten, Anzeigen auswerten und Zusatzverkäufe an der Kasse.</span></div><span class="tag">On top</span></div>
     </div>
     <p class="summe zeigen">Alles zusammen für <em>47&nbsp;€</em> einmalig.</p>
-    <a class="knopf zeigen" style="margin-top:28px" href="https://copecart.com/products/60befb55/checkout">Ja, ich will alles &rarr;</a>
+    <a class="knopf zeigen" style="margin-top:28px" href="https://copecart.com/products/60befb55/checkout" data-goatcounter-click="kaufen-paket">Ja, ich will alles &rarr;</a>
   </div>
 </section>
 
@@ -483,7 +520,7 @@ details p { margin-top: 12px; font-size: 17px; }
       <span class="kicker">Dein Ergebnis</span>
       <span class="gross" id="erg-titel"></span>
       <p id="erg-text"></p>
-      <a class="knopf" href="https://copecart.com/products/60befb55/checkout">Jetzt für 47&nbsp;€ starten &rarr;</a>
+      <a class="knopf" href="https://copecart.com/products/60befb55/checkout" data-goatcounter-click="kaufen-quiz">Jetzt für 47&nbsp;€ starten &rarr;</a>
       <br><button class="nochmal" id="nochmal">Noch einmal</button>
     </div>
   </div>
@@ -503,7 +540,7 @@ details p { margin-top: 12px; font-size: 17px; }
       <p>Bevor ich gestartet bin, habe ich viele Guides durchgetestet. Fast alle hatten eins gemeinsam: Am Ende hatte ich mehr Fragen als vorher. Ich wusste nie so recht, wie, wo und womit ich anfangen soll.</p>
       <p>Genau deshalb habe ich die Mama Money Methode gebaut. Damit niemand im Dunkeln tappt und keine sagen muss: <b>„Davon wusste ich nichts, das hat mir keiner gesagt.“</b></p>
       <span class="hand" style="font-size:30px;display:block;margin-top:18px">Deine Lera</span>
-      <a class="knopf" style="margin-top:24px" href="https://copecart.com/products/60befb55/checkout">Hol dir die Methode &rarr;</a>
+      <a class="knopf" style="margin-top:24px" href="https://copecart.com/products/60befb55/checkout" data-goatcounter-click="kaufen-ueber-mich">Hol dir die Methode &rarr;</a>
     </div>
   </div>
 </section>
@@ -550,7 +587,7 @@ details p { margin-top: 12px; font-size: 17px; }
       <li>Instagram, Pinterest, E-Mails und Launch-Plan</li>
       <li>3 Bonus-Module on top</li>
     </ul>
-    <a class="knopf" href="https://copecart.com/products/60befb55/checkout">Jetzt starten &rarr;</a>
+    <a class="knopf" href="https://copecart.com/products/60befb55/checkout" data-goatcounter-click="kaufen-preis">Jetzt starten &rarr;</a>
     <p class="klein-text">Sichere Zahlung über CopeCart. Der Guide kommt direkt nach dem Kauf als PDF-Download.</p>
   </div>
 </section>
@@ -564,6 +601,8 @@ details p { margin-top: 12px; font-size: 17px; }
     <details><summary>Brauche ich Vorerfahrung oder Technik-Wissen?</summary><p>Nein. Jeder Schritt ist erklärt, auch die eigene Verkaufsseite. Begriffe findest du im Lexikon am Ende. Du brauchst ein Handy, besser noch einen Laptop, und ein paar ruhige Abende.</p></details>
     <details><summary>Kostet mich der Start noch mehr?</summary><p>Für den Start brauchst du keine kostenpflichtigen Programme. Kosten entstehen nur, wenn du dich bewusst dafür entscheidest, zum Beispiel für eine eigene Domain oder für Anzeigen. Dein Shop-Anbieter behält pro Verkauf eine kleine Gebühr ein.</p></details>
     <details><summary>Was darf ich mit dem Guide machen?</summary><p>Du darfst ihn verändern, mit deinem Namen versehen und mit 100&nbsp;% des Gewinns weiterverkaufen, in eigene Angebote einbinden oder an deine Kundinnen verschenken. Nicht erlaubt ist, die unveränderten Weiterverkaufsrechte selbst als eigenes Produkt weiterzugeben.</p></details>
+    <details><summary>Ist das so ein Schneeballsystem?</summary><p>Nein. Du kaufst einmal einen Guide für 47&nbsp;€. Du musst niemanden anwerben, niemand verdient an deinen Verkäufen mit, und es gibt keine Stufen oder Provisionen. Du verkaufst ein Produkt, so wie jeder kleine Online-Shop.</p></details>
+    <details><summary>Wenn viele denselben Guide verkaufen, klappt das dann bei mir?</summary><p>Deine Käuferinnen kaufen bei dir, weil sie dir folgen und dir vertrauen. Deshalb zeigt dir der Guide, wie du ihn mit deinem Namen, deinem Cover und deiner eigenen Geschichte zu deinem machst. Und wenn du lieber etwas ganz Eigenes willst, nimmst du Weg B.</p></details>
     <details><summary>Ist das seriös?</summary><p>Du bekommst einen echten, ausführlichen Guide. Ich verspreche dir kein bestimmtes Einkommen, denn was daraus wird, hängt von deinem eigenen Einsatz ab. Dafür weißt du mit dem Guide immer, was als Nächstes zu tun ist.</p></details>
     <details><summary>Muss ich ein Gewerbe anmelden?</summary><p>Wenn du verkaufst, in der Regel ja. Im Guide erkläre ich, worauf du dabei achten solltest. Er ersetzt aber keine Rechts- oder Steuerberatung.</p></details>
     <details><summary>Bekomme ich persönliche Betreuung?</summary><p>Nein, die Mama Money Methode ist eine Anleitung zum Selbermachen. Dafür ist sie so geschrieben, dass du nie raten musst.</p></details>
@@ -575,7 +614,7 @@ details p { margin-top: 12px; font-size: 17px; }
   <div class="schmal zeigen">
     <span class="hand">Fertig nutzen. Oder selbst bauen. Und dann verkaufen.</span>
     <h2>Dein erster Schritt kann <em>heute Abend</em> sein.</h2>
-    <a class="knopf" style="margin-top:30px" href="https://copecart.com/products/60befb55/checkout">Mama Money Methode für 47&nbsp;€ &rarr;</a>
+    <a class="knopf" style="margin-top:30px" href="https://copecart.com/products/60befb55/checkout" data-goatcounter-click="kaufen-schluss">Mama Money Methode für 47&nbsp;€ &rarr;</a>
   </div>
 </section>
 
@@ -590,7 +629,7 @@ details p { margin-top: 12px; font-size: 17px; }
   </div>
 </footer>
 
-<div class="mobil-knopf" id="mobil-knopf"><a class="knopf" href="https://copecart.com/products/60befb55/checkout">Jetzt für 47&nbsp;€ starten &rarr;</a></div>
+<div class="mobil-knopf" id="mobil-knopf"><a class="knopf" href="https://copecart.com/products/60befb55/checkout" data-goatcounter-click="kaufen-handy-leiste">Jetzt für 47&nbsp;€ starten &rarr;</a></div>
 
 <script>
 (function () {
